@@ -1,0 +1,14 @@
+C:\Users\HP\Documents\vcode\dan\bin\Debug\net10.0\dan.exe
+C:\Users\HP\Documents\vcode\dan\bin\Debug\net10.0\dan.deps.json
+C:\Users\HP\Documents\vcode\dan\bin\Debug\net10.0\dan.runtimeconfig.json
+C:\Users\HP\Documents\vcode\dan\bin\Debug\net10.0\dan.dll
+C:\Users\HP\Documents\vcode\dan\bin\Debug\net10.0\dan.pdb
+C:\Users\HP\Documents\vcode\dan\obj\Debug\net10.0\dan.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\HP\Documents\vcode\dan\obj\Debug\net10.0\dan.AssemblyInfoInputs.cache
+C:\Users\HP\Documents\vcode\dan\obj\Debug\net10.0\dan.AssemblyInfo.cs
+C:\Users\HP\Documents\vcode\dan\obj\Debug\net10.0\dan.csproj.CoreCompileInputs.cache
+C:\Users\HP\Documents\vcode\dan\obj\Debug\net10.0\dan.dll
+C:\Users\HP\Documents\vcode\dan\obj\Debug\net10.0\refint\dan.dll
+C:\Users\HP\Documents\vcode\dan\obj\Debug\net10.0\dan.pdb
+C:\Users\HP\Documents\vcode\dan\obj\Debug\net10.0\dan.genruntimeconfig.cache
+C:\Users\HP\Documents\vcode\dan\obj\Debug\net10.0\ref\dan.dll
