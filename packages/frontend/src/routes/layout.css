@@ -1,0 +1,9 @@
+@import 'tailwindcss';
+
+/* Without this, overscroll bounce reveals the browser's default white
+   background instead of the app's dark theme (only the inner layout div
+   was themed, not the document itself). */
+html,
+body {
+  background-color: #020617;
+}

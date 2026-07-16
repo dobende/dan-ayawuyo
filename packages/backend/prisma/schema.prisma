@@ -1,0 +1,107 @@
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+enum Role {
+  STUDENT_STAFF
+  MAINTENANCE_OFFICER
+  ADMIN
+}
+
+enum RequestStatus {
+  PENDING
+  ASSIGNED
+  IN_PROGRESS
+  COMPLETED
+  REJECTED
+}
+
+enum Priority {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+model User {
+  id                 String             @id @default(uuid())
+  email              String             @unique
+  passwordHash       String
+  name               String
+  role               Role               @default(STUDENT_STAFF)
+  mustChangePassword Boolean            @default(false)
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+  requests           ServiceRequest[]   @relation("UserRequests")
+  assignments        Assignment[]       @relation("OfficerAssignments")
+  logs               StatusUpdateLog[]
+  auditLogs          AuditLog[]
+}
+
+model RequestCategory {
+  id          String           @id @default(uuid())
+  name        String           @unique
+  description String?
+  requests    ServiceRequest[]
+}
+
+model ServiceRequest {
+  id             String            @id @default(uuid())
+  title          String
+  description    String
+  status         RequestStatus     @default(PENDING)
+  priority       Priority          @default(LOW)
+  categoryId     String
+  category       RequestCategory   @relation(fields: [categoryId], references: [id])
+  studentStaffId String
+  studentStaff   User              @relation("UserRequests", fields: [studentStaffId], references: [id])
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+  attachments    FileAttachment[]
+  assignments    Assignment[]
+  statusLogs     StatusUpdateLog[]
+}
+
+model FileAttachment {
+  id                 String         @id @default(uuid())
+  serviceRequestId   String
+  serviceRequest     ServiceRequest @relation(fields: [serviceRequestId], references: [id], onDelete: Cascade)
+  fileUrl            String
+  cloudinaryPublicId String?
+  fileType           String
+  createdAt          DateTime       @default(now())
+}
+
+model Assignment {
+  id                   String         @id @default(uuid())
+  serviceRequestId     String
+  serviceRequest       ServiceRequest @relation(fields: [serviceRequestId], references: [id], onDelete: Cascade)
+  maintenanceOfficerId String
+  maintenanceOfficer   User           @relation("OfficerAssignments", fields: [maintenanceOfficerId], references: [id])
+  assignedAt           DateTime       @default(now())
+  completedAt          DateTime?
+}
+
+model StatusUpdateLog {
+  id               String         @id @default(uuid())
+  serviceRequestId String
+  serviceRequest   ServiceRequest @relation(fields: [serviceRequestId], references: [id], onDelete: Cascade)
+  updatedById      String
+  updatedBy        User           @relation(fields: [updatedById], references: [id])
+  previousStatus   RequestStatus
+  newStatus        RequestStatus
+  comments         String?
+  createdAt        DateTime       @default(now())
+}
+
+model AuditLog {
+  id        String   @id @default(uuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action    String
+  details   String
+  createdAt DateTime @default(now())
+}
