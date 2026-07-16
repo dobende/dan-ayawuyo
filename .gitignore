@@ -1,0 +1,22 @@
+node_modules
+.env
+.env.*
+!.env.example
+
+# build artifacts
+dist
+build
+.svelte-kit
+
+# logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# secrets generated at deploy time
+deploy/certbot/conf
+deploy/certbot/www

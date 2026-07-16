@@ -1,0 +1,9 @@
+packages:
+  - 'packages/*'
+allowBuilds:
+  '@prisma/engines': true
+  '@scarf/scarf': false
+  '@tailwindcss/oxide': true
+  bcrypt: true
+  prisma: true
+  unrs-resolver: true
